@@ -21,8 +21,6 @@ def parse_input(user_input):
 @input_error
 def add_contact(args, contacts):
     """Додає новий контакт: add John 123456."""
-    if len(args) != 2:
-        raise ValueError
     name, phone = args
     contacts[name] = phone
     return "Contact added."
@@ -31,11 +29,7 @@ def add_contact(args, contacts):
 @input_error
 def change_contact(args, contacts):
     """Змінює номер: change John 098765."""
-    if len(args) != 2:
-        raise ValueError
     name, new_phone = args
-    if name not in contacts:
-        raise KeyError
     contacts[name] = new_phone
     return "Contact updated."
 
@@ -43,11 +37,7 @@ def change_contact(args, contacts):
 @input_error
 def show_phone(args, contacts):
     """Показує номер: phone John."""
-    if len(args) != 1:
-        raise IndexError
     name = args[0]
-    if name not in contacts:
-        raise KeyError
     return contacts[name]
 
 
